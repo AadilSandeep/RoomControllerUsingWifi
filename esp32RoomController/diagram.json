@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp32", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -3.6, "left": 215, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -60, "left": 150, "attrs": { "value": "220" } },
+    { "type": "wokwi-a4988", "id": "driver", "top": 120, "left": 150, "attrs": {} },
+    { "type": "wokwi-stepper-motor", "id": "motor", "top": 62.11, "left": 240.88, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp32:4", "led1:A", "red", [ "v0" ] ],
+    [ "esp32:3V3", "driver:VDD", "red", [ "v0" ] ],
+    [ "esp32:GND.2", "driver:GND", "black", [ "v0" ] ],
+    [ "esp32:GND.2", "driver:GNDM", "black", [ "v0" ] ],
+    [ "esp32:5V", "driver:VMOT", "red", [ "v0" ] ],
+    [ "driver:SLEEP", "driver:RESET", "blue", [ "v0" ] ],
+    [ "esp32:12", "driver:STEP", "purple", [ "v0" ] ],
+    [ "esp32:14", "driver:DIR", "orange", [ "v0" ] ],
+    [ "driver:A1", "motor:A-", "green", [ "v0" ] ],
+    [ "driver:A2", "motor:A+", "green", [ "v0" ] ],
+    [ "driver:B1", "motor:B-", "green", [ "v0" ] ],
+    [ "driver:B2", "motor:B+", "green", [ "v0" ] ],
+    [ "driver:1A", "motor:A-", "green", [ "h27.75", "v134.48" ] ],
+    [ "driver:1B", "motor:A+", "green", [ "h18.15", "v134.48", "h124.8" ] ],
+    [ "driver:2A", "motor:B+", "green", [ "h8.55", "v172.88", "h144" ] ],
+    [ "driver:2B", "motor:B-", "green", [ "h8.55", "v201.68", "h153.6" ] ],
+    [ "esp32:D12", "driver:STEP", "green", [ "h-43.2", "v131.68", "h172.8" ] ],
+    [ "esp32:D14", "driver:DIR", "green", [ "h-14.4", "v112.48", "h144", "v-28.8" ] ],
+    [ "driver:GND.1", "esp32:GND.1", "black", [ "v48.08", "h-77.85", "v-86.4", "h-9.6" ] ],
+    [
+      "driver:VMOT",
+      "esp32:VIN",
+      "green",
+      [ "h18.15", "v-38.32", "h-96", "v220.8", "h-144", "v-153.6" ]
+    ],
+    [ "esp32:D4", "r1:1", "green", [ "h13.91", "v6.88" ] ],
+    [ "led1:A", "r1:2", "green", [ "v0", "h9.6", "v-96" ] ],
+    [ "led1:C", "esp32:GND.1", "green", [ "v9.6", "h-95.6", "v96" ] ]
+  ],
+  "dependencies": {}
+}
